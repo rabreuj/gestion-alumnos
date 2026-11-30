@@ -1,0 +1,21 @@
+[ {
+  "nombre" : "Ana Garc�a",
+  "edad" : 20,
+  "ciclo" : "DAM"
+}, {
+  "nombre" : "Mariana P�rez",
+  "edad" : 19,
+  "ciclo" : "DAM"
+}, {
+  "nombre" : "Carlos Rodr�guez",
+  "edad" : 25,
+  "ciclo" : "ASIR"
+}, {
+  "nombre" : "pepe",
+  "edad" : 19,
+  "ciclo" : "DAW"
+}, {
+  "nombre" : "raul",
+  "edad" : 27,
+  "ciclo" : "DAM"
+} ]
