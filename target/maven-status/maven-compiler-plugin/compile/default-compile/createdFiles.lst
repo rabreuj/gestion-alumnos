@@ -1,6 +1,8 @@
-com\cesur\gestionalumnos\model\Alumno.class
-com\cesur\gestionalumnos\service\AlumnoService.class
 com\cesur\gestionalumnos\repository\AlumnoJsonRepository.class
 com\cesur\gestionalumnos\repository\AlumnoRepository.class
+com\cesur\gestionalumnos\TestConexion.class
+com\cesur\gestionalumnos\model\Alumno.class
+com\cesur\gestionalumnos\service\AlumnoService.class
 com\cesur\gestionalumnos\Main.class
+com\cesur\gestionalumnos\config\DatabaseConfig.class
 com\cesur\gestionalumnos\repository\AlumnoJsonRepository$1.class
