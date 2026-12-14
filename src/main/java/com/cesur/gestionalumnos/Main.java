@@ -427,23 +427,27 @@ public class Main {
     }
 
     public static void mostrarEstadisticas(AlumnoService service) {
-        System.out.println("======== ESTADISTICAS ========");
-
-        System.out.println("\nTotal de alumnos: " + service.numeroAlumnos());
-        System.out.println("Edad media: " + service.edadMedia());
-
-        System.out.println("\nAlumno de mayor edad:");
-        if (service.mayorEdad() == null) {
-            System.out.println("No se encontro ningun alumno");
-        } else {
-            System.out.println(service.mayorEdad());
-        }
-        
-        System.out.println("\nAlumno de menor edad:");
-        if (service.mayorEdad() == null) {
-            System.out.println("No se encontro ningun alumno");
-        } else {
-            System.out.println(service.menorEdad() + "\n");
+        try {
+            System.out.println("======== ESTADISTICAS ========");
+            System.out.println("\nTotal de alumnos: " + service.numeroAlumnos());
+            System.out.println("Edad media: " + service.edadMedia());
+            System.out.println("\nAlumno de mayor edad:");
+            Alumno mayor = service.mayorEdad();
+            if (mayor == null) {
+                System.out.println("No se encontro ningun alumno");
+            } else {
+                System.out.println(mayor);
+            }
+            System.out.println("\nAlumno de menor edad:");
+            Alumno menor = service.menorEdad();
+            if (menor == null) {
+                System.out.println("No se encontro ningun alumno");
+            } else {
+                System.out.println(menor + "\n");
+            }
+        } catch (IOException e) {
+            System.out.println("==============================");
+            System.out.println("Algo falló! No se pudieron mostrar las estadisticas.");
         }
     }
 }

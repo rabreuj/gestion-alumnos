@@ -68,23 +68,51 @@ public class AlumnoService {
         repository.sobrescribirTodos(alumnos);
     }
 
-    /*
-        ESTADISTICAS    
-    */
+/*
+    ESTADISTICAS
+*/
 
-    public int numeroAlumnos() {
-        return repository.numeroAlumnos();
-    }
+public int numeroAlumnos() throws IOException {
+    return repository.obtenerTodos().size();
+}
 
-    public double edadMedia() {
-        return repository.edadMedia();
+public double edadMedia() throws IOException {
+    ArrayList<Alumno> alumnos = repository.obtenerTodos();
+    if (alumnos.isEmpty()) {
+        return 0;
     }
+    int suma = 0;
+    for (Alumno alumno : alumnos) {
+        suma += alumno.getEdad();
+    }
+    return (double) suma / alumnos.size();
+}
 
-    public Alumno mayorEdad() {
-        return repository.mayorEdad();
+public Alumno mayorEdad() throws IOException {
+    ArrayList<Alumno> alumnos = repository.obtenerTodos();
+    if (alumnos.isEmpty()) {
+        return null;
     }
+    Alumno mayor = alumnos.get(0);
+    for (Alumno alumno : alumnos) {
+        if (alumno.getEdad() > mayor.getEdad()) {
+            mayor = alumno;
+        }
+    }
+    return mayor;
+}
 
-    public Alumno menorEdad() {
-        return repository.menorEdad();
+public Alumno menorEdad() throws IOException {
+    ArrayList<Alumno> alumnos = repository.obtenerTodos();
+    if (alumnos.isEmpty()) {
+        return null;
     }
+    Alumno menor = alumnos.get(0);
+    for (Alumno alumno : alumnos) {
+        if (alumno.getEdad() < menor.getEdad()) {
+            menor = alumno;
+        }
+    }
+    return menor;
+}
 }
